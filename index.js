@@ -13,6 +13,14 @@ fastify.register(require('@fastify/mysql'), {
   database: process.env.DB_NAME
 });
 
+fastify.get('/', async (request, reply) => {
+  try {
+    return {message:"server is running!" };
+  } catch (error) {
+    reply.code(500).send({ error: error.message });
+  }
+});
+
 
 fastify.get('/databases', async (request, reply) => {
   try {
